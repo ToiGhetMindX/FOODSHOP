@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị hệ thống - Food Market Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top fm-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="admin.html">
+                <i class="fa-solid fa-user-shield me-2"></i>
+                <span>Food Market Admin</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar" aria-controls="adminNavbar" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="adminNavbar">
+                <div class="navbar-nav ms-auto align-items-lg-center gap-2 gap-lg-3">
+                    <a class="nav-link" href="index.html">
+                        <i class="fa-solid fa-globe me-1"></i>Trang chủ Client
+                    </a>
+                    <a class="nav-link" href="feedback.html">
+                        <i class="fa-regular fa-comment-dots me-1"></i>Trang Góp ý
+                    </a>
+                    <span class="text-muted small" id="admin-email-display">Đang kiểm tra quyền Admin...</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4 py-md-5">
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <div class="card shadow-sm p-3 p-md-4">
+                    <h4 class="fw-bold mb-3"><i class="fa-solid fa-plus-circle me-2 text-danger"></i>Thêm món ăn mới</h4>
+                    <form id="add-food-form">
+                        <div class="mb-3">
+                            <label for="new-food-name" class="form-label">Tên món ăn</label>
+                            <input type="text" id="new-food-name" class="form-control" required placeholder="Nhập tên món...">
+                        </div>
+                        <div class="mb-3">
+                            <label for="new-food-cat" class="form-label">Danh mục</label>
+                            <select id="new-food-cat" class="form-select" required>
+                                <option value="fast-food">Đồ ăn nhanh</option>
+                                <option value="drink">Nước uống</option>
+                                <option value="dry-food">Đồ ăn khô</option>
+                                <option value="soup">Đồ ăn nước</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="new-food-price" class="form-label">Giá bán (VNĐ)</label>
+                            <input type="number" id="new-food-price" class="form-control" required placeholder="Ví dụ: 45000">
+                        </div>
+                        <div class="mb-3">
+                            <label for="new-food-img" class="form-label">Link đường dẫn hình ảnh (URL)</label>
+                            <input type="url" id="new-food-img" class="form-control" required placeholder="https://images.unsplash.com/...">
+                        </div>
+                        <div class="mb-3">
+                            <label for="new-food-ingredients" class="form-label">Thành phần nguyên liệu</label>
+                            <textarea id="new-food-ingredients" class="form-control" rows="3" required placeholder="Mô tả nguyên liệu món ăn..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 fw-semibold py-2">
+                            <i class="fa-solid fa-cloud-arrow-up me-2"></i>Lưu món lên Firebase
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-8">
+                <div class="card shadow-sm p-3 p-md-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="fw-bold mb-0"><i class="fa-solid fa-list-check me-2"></i>Danh sách món ăn hiện tại</h4>
+                        <span class="badge bg-secondary fs-6" id="total-food-count">0 món</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Hình ảnh</th>
+                                    <th>Tên món</th>
+                                    <th>Danh mục</th>
+                                    <th>Giá</th>
+                                    <th class="text-center">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-food-table-body">
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-muted">Đang tải dữ liệu từ Firebase...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm p-3 p-md-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="fw-bold mb-0"><i class="fa-regular fa-envelope me-2 text-danger"></i>Hộp thư góp ý từ người dùng</h4>
+                        <span class="badge bg-danger fs-6" id="feedback-count-badge">0 góp ý</span>
+                    </div>
+                    <div id="admin-feedback-list">
+                        <p class="text-muted text-center py-3 mb-0">Đang tải hộp thư góp ý...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="fm-footer">
+        <div class="fm-footer-top py-5">
+            <div class="container">
+                <div class="mb-4 pb-3 border-bottom">
+                    <a href="index.html" class="fm-footer-brand">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Food Market</span>
+                    </a>
+                </div>
+                <div class="row g-4">
+                    <div class="col-6 col-md-3">
+                        <h6 class="fm-footer-heading">Danh mục món ăn</h6>
+                        <ul class="fm-footer-links">
+                            <li><a href="index.html">Đồ ăn nhanh</a></li>
+                            <li><a href="index.html">Nước uống</a></li>
+                            <li><a href="index.html">Đồ ăn khô</a></li>
+                            <li><a href="index.html">Đồ ăn nước</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <h6 class="fm-footer-heading">Khám phá</h6>
+                        <ul class="fm-footer-links">
+                            <li><a href="index.html">Thực đơn hôm nay</a></li>
+                            <li><a href="cart.html">Giỏ hàng của bạn</a></li>
+                            <li><a href="checkout.html">Thanh toán nhanh</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <h6 class="fm-footer-heading">Về Food Market</h6>
+                        <ul class="fm-footer-links">
+                            <li><a href="about.html">Giới thiệu</a></li>
+                            <li><a href="about.html">Vì sao chọn Food Market</a></li>
+                            <li><a href="about.html">Câu hỏi thường gặp</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <h6 class="fm-footer-heading">Hỗ trợ & Tài khoản</h6>
+                        <ul class="fm-footer-links">
+                            <li><a href="feedback.html">Gửi góp ý cho chủ web</a></li>
+                            <li><a href="login.html">Đăng nhập</a></li>
+                            <li><a href="register.html">Đăng ký tài khoản</a></li>
+                            <li><a href="admin.html">Quản trị hệ thống</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="fm-footer-bottom py-4">
+            <div class="container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 pb-3 mb-3 border-bottom border-secondary">
+                    <div>
+                        <div class="fw-semibold text-white mb-1">Food Market phục vụ tại</div>
+                        <div>TP. Hồ Chí Minh &bull; Hà Nội &bull; Đà Nẵng &bull; Cần Thơ &bull; Hải Phòng</div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="fm-social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="fm-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" class="fm-social-btn" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div>
+                        <div class="mb-1">&copy; 2026 Food Market</div>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="about.html">Câu hỏi thường gặp</a>
+                            <span>&bull;</span>
+                            <a href="about.html">Chính sách bảo mật</a>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="index.html" class="fm-store-badge">
+                            <i class="fa-brands fa-apple fs-5"></i>
+                            <span><small class="d-block">Download on the</small><strong>App Store</strong></span>
+                        </a>
+                        <a href="index.html" class="fm-store-badge">
+                            <i class="fa-brands fa-google-play fs-5"></i>
+                            <span><small class="d-block">GET IT ON</small><strong>Google Play</strong></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

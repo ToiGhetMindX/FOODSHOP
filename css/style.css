@@ -1,0 +1,412 @@
+:root {
+    --fm-primary: #d93829;
+    --fm-primary-hover: #b82b1e;
+    --fm-ink: #1e2022;
+    --fm-muted: #6c757d;
+    --fm-bg: #f6f7f9;
+    --fm-border: #e6e8ec;
+}
+
+body {
+    background-color: var(--fm-bg);
+    color: var(--fm-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* ===== Navbar chân thật, sạch sẽ ===== */
+.fm-navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--fm-border);
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.fm-navbar .navbar-brand {
+    color: var(--fm-primary);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.fm-navbar .navbar-brand:hover {
+    color: var(--fm-primary-hover);
+}
+
+.fm-navbar .nav-link {
+    color: #3a3f45;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.45rem 0.75rem !important;
+    border-radius: 8px;
+}
+
+.fm-navbar .nav-link:hover,
+.fm-navbar .nav-link.active {
+    color: var(--fm-primary);
+    background-color: rgba(217, 56, 41, 0.07);
+}
+
+.fm-cart-btn {
+    border: 1px solid var(--fm-border);
+    background-color: #ffffff;
+    color: var(--fm-ink);
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-radius: 8px;
+    padding: 0.4rem 0.75rem;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fm-cart-btn:hover {
+    border-color: var(--fm-primary);
+    color: var(--fm-primary);
+    background-color: #fffafa;
+}
+
+.fm-admin-pill {
+    background-color: #fff4e5;
+    color: #9a4b00;
+    border: 1px solid #ffd8a8;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    padding: 0.38rem 0.7rem;
+    text-decoration: none;
+}
+
+.fm-admin-pill:hover {
+    background-color: #ffe8cc;
+    color: #7c3b00;
+}
+
+@media (max-width: 991.98px) {
+    .fm-navbar .navbar-collapse {
+        margin-top: 10px;
+        padding-top: 12px;
+        border-top: 1px solid var(--fm-border);
+    }
+
+    .fm-navbar #auth-nav-area {
+        width: 100%;
+    }
+}
+
+/* ===== Card món ăn & giao diện chung ===== */
+.card {
+    border-radius: 12px;
+    border-color: var(--fm-border);
+}
+
+.fm-food-card {
+    background: #ffffff;
+    border: 1px solid var(--fm-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fm-food-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.btn-danger {
+    background-color: var(--fm-primary);
+    border-color: var(--fm-primary);
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    background-color: var(--fm-primary-hover);
+    border-color: var(--fm-primary-hover);
+}
+
+.btn-outline-danger {
+    color: var(--fm-primary);
+    border-color: var(--fm-primary);
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger.active {
+    background-color: var(--fm-primary);
+    border-color: var(--fm-primary);
+    color: #ffffff;
+}
+
+.text-danger {
+    color: var(--fm-primary) !important;
+}
+
+/* ===== About Us ===== */
+.fm-about-section {
+    background-color: #ffffff;
+    border: 1px solid var(--fm-border);
+    border-radius: 12px;
+}
+
+.fm-check-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.fm-check-list li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.fm-check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--fm-primary);
+    font-weight: 700;
+}
+
+.fm-faq-item {
+    border-bottom: 1px solid #eceff3;
+    padding: 18px 0;
+}
+
+.fm-faq-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* ===== Footer 2 tầng ===== */
+.fm-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+.fm-footer-top {
+    background-color: #f1f3f5;
+    border-top: 1px solid #e2e6ea;
+    color: #343a40;
+}
+
+.fm-footer-brand {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--fm-primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fm-footer-brand:hover {
+    color: var(--fm-primary-hover);
+}
+
+.fm-footer-heading {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 14px;
+}
+
+.fm-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fm-footer-links li {
+    margin-bottom: 8px;
+}
+
+.fm-footer-links a {
+    color: #495057;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.fm-footer-links a:hover {
+    color: var(--fm-primary);
+    text-decoration: underline;
+}
+
+.fm-footer-bottom {
+    background-color: #2b303a;
+    color: #dee2e6;
+    font-size: 0.88rem;
+}
+
+.fm-footer-bottom a {
+    color: #dee2e6;
+    text-decoration: none;
+}
+
+.fm-footer-bottom a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.fm-social-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.fm-social-btn:hover {
+    background-color: var(--fm-primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.fm-store-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #111317;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
+    padding: 6px 12px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    line-height: 1.15;
+}
+
+.fm-store-badge:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* ===== Chi tiết món & Toast ===== */
+.food-detail-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+@media (max-width: 767.98px) {
+    .food-detail-img {
+        height: 240px;
+    }
+
+    .detail-title {
+        font-size: 1.45rem;
+    }
+
+    .detail-price {
+        font-size: 1.35rem;
+    }
+}
+
+#add-to-cart-btn {
+    border-radius: 10px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#add-to-cart-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(217, 56, 41, 0.24);
+}
+
+#add-to-cart-btn:active {
+    transform: scale(0.98);
+}
+
+.fm-toast-container {
+    position: fixed;
+    top: 76px;
+    right: 16px;
+    left: 16px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.fm-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 390px;
+    background: #198754;
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+    font-size: 0.92rem;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.fm-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fm-toast-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.fm-toast-link {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.fm-toast-link:hover {
+    background: #fff;
+    color: #198754;
+}
+
+@media (min-width: 768px) {
+    .fm-toast-container {
+        left: auto;
+        right: 24px;
+        top: 84px;
+    }
+
+    .fm-toast {
+        transform: translateX(28px);
+    }
+
+    .fm-toast.show {
+        transform: translateX(0);
+    }
+}
