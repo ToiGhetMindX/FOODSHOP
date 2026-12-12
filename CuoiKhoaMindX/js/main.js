@@ -13,8 +13,7 @@ import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/
 
 // Danh sách các email được cấp quyền Admin
 const ADMIN_EMAILS = [
-    "admin@gmail.com",
-    "nghia.test@gmail.com"
+    "admin@gmail.com"
     // Thêm các email admin khác vào đây, cách nhau bởi dấu phẩy:
     // "admin2@gmail.com",
     // "admin3@gmail.com"
@@ -377,7 +376,7 @@ if (feedbackForm) {
     });
 }
 
-// ================= TRANG QUẢN TRỊ ADMIN (admin.html & admin-feedback.html) =================
+// ================= TRANG QUẢN TRỊ Aadmin =================
 const adminTableBody = document.getElementById('admin-food-table-body');
 const adminFeedbackList = document.getElementById('admin-feedback-list');
 
@@ -575,7 +574,7 @@ if (cartItemsList) {
         updateCartBadge();
     };
 }
-
+    ///GPS
 const checkoutForm = document.getElementById('checkout-form');
 if (checkoutForm) {
     const btnGps = document.getElementById('btn-gps');
